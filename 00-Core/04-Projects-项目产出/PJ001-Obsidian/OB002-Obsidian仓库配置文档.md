@@ -6,7 +6,7 @@ tags:
   - 配置文档
   - 项目产出
 created: 2026-06-13
-updated: 2026-11-16
+updated: 2026-11-23
 ---
 
 > 本文档记录本 Obsidian 仓库的完整配置信息，包括目录结构、插件清单、主题设置、同步方案及 AI 集成等。供后续迁移、重建或多设备同步时参考。
@@ -56,8 +56,10 @@ obsidian-notes/
 │   │   │   ├── MA002-线性代数/
 │   │   │   └── MA999-数学学习路线.md      # 辅助文件从 999 往下排
 │   │   ├── C004-英语/
-│   │   │   ├── EN001-英语口语/
-│   │   │   └── EN002-Podcast/
+│   │   │   ├── EN001-英语口语/           # 笔记用 ES 前缀
+│   │   │   ├── EN002-Podcast/            # 笔记用 EP 前缀
+│   │   │   ├── EN003-英语单词/            # 笔记用 EV 前缀（蓝本：Cambridge《English Vocabulary in Use》）
+│   │   │   └── EN004-英语语法/            # 笔记用 EG 前缀
 │   │   ├── C005-全栈开发/
 │   │   ├── C006-网络安全/
 │   │   ├── C007-音乐/
@@ -124,6 +126,8 @@ obsidian-notes/
 - **EN** = English（英语）
 - **ES** = English Speaking（英语口语）
 - **EP** = English Podcast（英语播客）
+- **EV** = English Vocabulary（英语单词/词汇）
+- **EG** = English Grammar（英语语法）
 - **PY** = Python
 - **DS** = Data Structure（数据结构）
 - **AL** = Algorithm（算法）
@@ -422,4 +426,4 @@ python3 scripts/generate_image.py --env-file .env \
 
 ---
 
-> **最后更新**：2026-11-16 | **维护者**：Jabin W.
+> **最后更新**：2026-11-23 | **维护者**：Jabin W.

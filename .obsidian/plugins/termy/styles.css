@@ -2,6 +2,8 @@
 
 /* ==================== Settings Header ==================== */
 .terminal-settings-container {
+  --setting-items-background: transparent;
+  --setting-items-divider-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -110,6 +112,13 @@
 
 .terminal-settings-content {
   flex: 1;
+}
+
+/* Declarative rows host the same cards as the legacy settings tab. */
+.terminal-settings-container .setting-item.terminal-settings-section {
+  display: block;
+  padding: 0;
+  border-top: 0;
 }
 
 .terminal-settings-validation {
@@ -231,31 +240,6 @@
   background-color: var(--interactive-accent-hover);
 }
 
-/* Responsive layout */
-@media (max-width: 600px) {
-  .rename-terminal-modal .modal {
-    max-width: 90vw;
-    padding: 16px 20px;
-  }
-  
-  .rename-terminal-modal .modal-title {
-    margin-bottom: 12px;
-  }
-  
-  .rename-terminal-modal .rename-input-container {
-    margin-bottom: 16px;
-  }
-  
-  .rename-terminal-modal .modal-button-container {
-    flex-direction: column-reverse;
-    margin-top: 16px;
-  }
-  
-  .rename-terminal-modal .modal-button-container button {
-    width: 100%;
-  }
-}
-
 /* Dark theme adjustments */
 .theme-dark .rename-terminal-modal .rename-input {
   background-color: var(--background-primary-alt);
@@ -281,16 +265,51 @@
 .preset-script-modal .modal {
   width: min(860px, calc(100vw - 48px));
   max-width: 860px;
+  max-height: min(90vh, 850px);
   padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preset-script-modal .modal > .modal-close-button {
+  flex-shrink: 0;
+}
+
+.preset-script-modal .modal-title {
+  flex-shrink: 0;
+}
+
+.preset-script-modal .modal-button-container {
+  flex-shrink: 0;
 }
 
 /* ==================== Changelog Modal Styles ==================== */
-.termy-changelog-modal .modal {
+/* The class is added to the modal element itself, so it must not be written as
+   a descendant of it: `.termy-changelog-modal .modal` never matched anything. */
+.modal.termy-changelog-modal {
   width: min(900px, calc(100vw - 48px));
   max-width: 900px;
   max-height: min(80vh, 900px);
   padding: 0;
   overflow: hidden;
+}
+
+/* Obsidian 1.14+ inserts an empty `.modal-header` above the content and gives it
+   `margin-bottom: 0.75em`, which would leave a blank strip above the shell. */
+.modal.termy-changelog-modal .modal-header {
+  height: 0;
+  margin-bottom: 0;
+}
+
+/* Seat the platform close button on the header actions row (30px box, 24px from
+   the right edge) so it lines up with the version badge and icon buttons. */
+.modal.termy-changelog-modal .modal-header-button,
+.modal.termy-changelog-modal .modal-close-button {
+  top: 22px;
+  inset-inline-end: 24px;
+  width: 30px;
+  height: 30px;
 }
 
 .termy-changelog-shell {
@@ -312,7 +331,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px 24px 16px;
+  /* Right padding reserves room for the close button: 24px + 30px + 8px gap */
+  padding: 22px 62px 16px 24px;
   border-bottom: 1px solid var(--background-modifier-border);
   background:
     linear-gradient(
@@ -401,26 +421,6 @@
   margin-block: 6px;
 }
 
-@media (max-width: 768px) {
-  .termy-changelog-modal .modal {
-    width: min(900px, calc(100vw - 20px));
-  }
-
-  .termy-changelog-header {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 18px 18px 14px;
-  }
-
-  .termy-changelog-actions {
-    justify-content: space-between;
-  }
-
-  .termy-changelog-body {
-    padding: 18px 18px 22px;
-  }
-}
-
 .preset-script-modal-title-row {
   display: flex;
   align-items: center;
@@ -445,71 +445,16 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .preset-script-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.preset-script-integration-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--interactive-accent) 22%, var(--background-modifier-border));
-  border-radius: 10px;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--interactive-accent) 8%, transparent),
-      color-mix(in srgb, var(--background-secondary) 88%, transparent)
-    );
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--background-modifier-border-hover) 16%, transparent);
-}
-
-.preset-script-integration-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--interactive-accent);
-}
-
-.preset-script-integration-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.preset-script-integration-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--interactive-accent) 30%, var(--background-modifier-border));
-  background: var(--background-primary);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.preset-script-integration-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-normal);
-}
-
-.preset-script-integration-body {
-  display: flex;
-  flex-direction: column;
-  padding-top: 2px;
-}
-
-.preset-script-integration-body .setting-item:first-child {
-  padding-top: 0;
 }
 
 .preset-script-label {
@@ -744,37 +689,6 @@
   font-size: 12px;
 }
 
-@media (max-width: 768px) {
-  .preset-script-modal .modal {
-    width: min(860px, calc(100vw - 24px));
-    padding: 16px 18px;
-  }
-
-  .preset-workflow-action-type {
-    grid-column: 2;
-  }
-
-  .preset-workflow-action-value-wrap {
-    grid-column: 2 / 6;
-    grid-row: 2;
-  }
-
-  .preset-workflow-action-note {
-    grid-column: 2 / 6;
-    grid-row: 3;
-  }
-
-  .preset-workflow-action-toggle {
-    grid-row: 1 / span 3;
-  }
-
-  .preset-workflow-action-delete,
-  .preset-workflow-action-move-up,
-  .preset-workflow-action-move-down {
-    grid-row: 1;
-  }
-}
-
 /* Icon selector */
 .preset-script-icon-selector {
   position: relative;
@@ -870,15 +784,27 @@
   color: #ffffff;
 }
 
-.preset-script-themed-icon .preset-script-theme-svg-dark {
-  display: none;
+/*
+ * Engraving-style brand marks (e.g. Hermes Agent) carry a lot of
+ * fine line detail that disappears on a dark Obsidian theme. Wrap
+ * the SVG in a dedicated chip element with a fixed light surface and
+ * dark ink so the glyph reads identically in the status bar menu,
+ * settings list, icon picker grid, and preview button — all of
+ * which use different host backgrounds.
+ */
+.preset-script-solid-bg-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 1px;
+  box-sizing: content-box;
+  line-height: 0;
 }
 
-.theme-dark .preset-script-themed-icon .preset-script-theme-svg-light {
-  display: none;
-}
-
-.theme-dark .preset-script-themed-icon .preset-script-theme-svg-dark {
+.preset-script-solid-bg-chip svg {
+  color: #1f1f1f;
   display: block;
 }
 
@@ -951,6 +877,214 @@
   color: var(--text-muted);
 }
 
+/* Local native binary management */
+.termy-binary-setting .setting-item-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.termy-binary-setting .setting-item-control {
+  flex-wrap: wrap;
+}
+
+.termy-binary-status {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 9px;
+  font-size: var(--font-smallest);
+  font-weight: 600;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.termy-binary-status.is-ready {
+  background: color-mix(in srgb, var(--color-green) 18%, transparent);
+  color: var(--color-green);
+}
+
+.termy-binary-status.is-missing,
+.termy-binary-status.is-update-required,
+.termy-binary-status.is-unknown-version {
+  background: color-mix(in srgb, var(--color-orange) 18%, transparent);
+  color: var(--color-orange);
+}
+
+.termy-binary-status.is-unavailable,
+.termy-binary-error {
+  color: var(--text-error);
+}
+
+.termy-binary-detail,
+.termy-binary-error {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.termy-binary-setting [hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .termy-binary-setting {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .termy-binary-setting .setting-item-control {
+    justify-content: flex-start;
+  }
+}
+
+/* ==================== Node Runtime Settings ==================== */
+.node-runtime-settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.node-runtime-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.node-runtime-header-text {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.node-runtime-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.node-runtime-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.node-runtime-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.node-runtime-refresh-btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.node-runtime-refresh-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.node-runtime-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.node-runtime-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-runtime-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--background-secondary);
+}
+
+.node-runtime-row-label {
+  flex: 0 0 auto;
+  min-width: 52px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.node-runtime-row-meta {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.node-runtime-row-version {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.node-runtime-row-version.is-ready {
+  color: var(--text-success);
+}
+
+.node-runtime-row-version.is-not-installed {
+  color: var(--text-faint);
+}
+
+.node-runtime-row-path {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-faint);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: normal;
+}
+
+.node-runtime-custom-path-hint {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.node-runtime-custom-path-setting {
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.node-runtime-custom-path-setting .setting-item-info {
+  flex: 1 1 100%;
+}
+
+.node-runtime-custom-path-setting .setting-item-control {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.node-runtime-custom-path-setting .setting-item-control input[type="text"] {
+  width: 100%;
+}
+
 /* ==================== Preset Scripts List ==================== */
 .preset-scripts-list {
   display: flex;
@@ -993,21 +1127,31 @@
   color: var(--text-muted);
 }
 
+.preset-scripts-refresh-btn,
 .preset-scripts-add-btn {
   padding: 6px 12px;
   font-size: 12px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
-  background-color: var(--interactive-accent);
-  color: var(--text-on-accent);
   transition: background-color 0.15s ease, transform 0.1s ease;
   white-space: nowrap;
+}
+
+.preset-scripts-add-btn {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
 }
 
 .preset-scripts-add-btn:hover {
   background-color: var(--interactive-accent-hover);
   transform: translateY(-1px);
+}
+
+.preset-script-launcher-install {
+  padding: 4px 8px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .preset-scripts-empty {
@@ -1026,6 +1170,44 @@
   border: 1px solid var(--background-modifier-border);
   border-radius: 6px;
   background-color: var(--background-primary);
+  cursor: grab;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.preset-script-row:active {
+  cursor: grabbing;
+}
+
+.preset-script-row.is-dragging {
+  opacity: 0.4;
+}
+
+.preset-script-row.drag-over-above {
+  box-shadow: inset 0 2px 0 0 var(--interactive-accent);
+}
+
+.preset-script-row.drag-over-below {
+  box-shadow: inset 0 -2px 0 0 var(--interactive-accent);
+}
+
+.preset-script-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+  cursor: grab;
+}
+
+.preset-script-drag-handle:active {
+  cursor: grabbing;
+}
+
+.preset-script-drag-handle svg {
+  width: 14px;
+  height: 14px;
 }
 
 .preset-script-row.is-disabled {
@@ -1071,6 +1253,7 @@
 
 .preset-script-content {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1087,24 +1270,10 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--text-normal);
-}
-
-.preset-script-row-built-in-badge {
-  height: 20px;
-  padding: 0 7px;
-  font-size: 10px;
-}
-
-.preset-script-context-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 7px;
-  border: 1px solid color-mix(in srgb, var(--interactive-accent) 38%, transparent);
-  border-radius: 999px;
-  color: var(--interactive-accent);
-  font-size: 10px;
-  font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -1159,6 +1328,7 @@
   display: flex;
   flex-direction: column;
   min-width: 220px;
+  max-width: min(360px, calc(100vw - 16px));
   max-height: min(60vh, 420px);
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
@@ -1167,7 +1337,7 @@
   box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: hidden;
-  z-index: 10000;
+  z-index: var(--layer-menu, 35);
 }
 
 .preset-scripts-menu-list {
@@ -1194,6 +1364,7 @@
   color: var(--text-normal);
   cursor: pointer;
   user-select: none;
+  min-width: 0;
 }
 
 .preset-scripts-menu-item:hover {
@@ -1228,11 +1399,129 @@
 
 .preset-scripts-menu-label {
   flex: 1;
+  min-width: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preset-scripts-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.preset-scripts-menu-item:hover .preset-scripts-menu-actions {
+  opacity: 1;
+}
+
+.preset-scripts-menu-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+  margin-right: -4px;
+}
+
+.preset-scripts-menu-drag-handle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.preset-scripts-menu-item:hover .preset-scripts-menu-drag-handle {
+  opacity: 1;
+}
+
+.preset-scripts-menu-item.is-dragging {
+  opacity: 0.4;
+}
+
+.preset-scripts-menu-item.drag-over-above {
+  box-shadow: inset 0 2px 0 0 var(--interactive-accent);
+}
+
+.preset-scripts-menu-item.drag-over-below {
+  box-shadow: inset 0 -2px 0 0 var(--interactive-accent);
+}
+
+.preset-scripts-menu-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.preset-scripts-menu-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.preset-scripts-menu-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.preset-scripts-menu-action-delete:hover {
+  color: var(--text-error);
+}
+
+/* Install/upgrade guidance uses the accent color and waits for detection. */
+.preset-scripts-menu-action-setup {
+  color: var(--interactive-accent);
+}
+
+.preset-scripts-menu-action-setup:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+  color: var(--interactive-accent);
+}
+
+.preset-scripts-menu-action-setup.is-hidden,
+.preset-scripts-menu-action-installations.is-hidden {
+  display: none;
+}
+
+/* Preset workflow tooltip (status bar menu) — supports multi-line content */
+.tooltip.preset-script-tooltip {
+  white-space: pre-line;
+  text-align: left;
+  max-width: 360px;
+  word-break: break-word;
 }
 
 .preset-script-delete {
   color: var(--text-error);
+}
+
+/* Settings page "Update now" affordance for AI launcher rows. Hidden
+   by default and revealed when readiness === 'update-available'. */
+.preset-script-launcher-update {
+  color: var(--interactive-accent);
+}
+
+.preset-script-launcher-update:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+  color: var(--interactive-accent);
+}
+
+.preset-script-launcher-install.is-hidden,
+.preset-script-launcher-update.is-hidden {
+  display: none;
 }
 
 .termy-always-on-top-tab-badge {
@@ -1292,7 +1581,7 @@
   overflow: hidden;
   padding: 0;
   margin: 0;
-  background-color: var(--background-primary);
+  background-color: var(--terminal-bg-color, var(--background-primary));
 }
 /* Terminal search bar */
 .terminal-search-container {
@@ -1329,7 +1618,7 @@
   width: 100%;
   padding: 0;
   margin: 0;
-  background-color: var(--background-primary);
+  background-color: var(--terminal-bg-color, var(--background-primary));
   isolation: isolate;
 }
 /* Terminal container - with background image */
@@ -1697,13 +1986,13 @@
 .theme-dark .terminal-view,
 .theme-dark .terminal-view-container,
 .theme-dark .terminal-container {
-  background-color: var(--background-primary);
+  background-color: var(--terminal-bg-color, var(--background-primary));
   color: var(--text-normal);
 }
 .theme-light .terminal-view,
 .theme-light .terminal-view-container,
 .theme-light .terminal-container {
-  background-color: var(--background-primary);
+  background-color: var(--terminal-bg-color, var(--background-primary));
   color: var(--text-normal);
 }
 /* ==================== Focus Styles ==================== */
@@ -1715,21 +2004,6 @@
 }
 .xterm:not(.focus) .xterm-cursor {
   opacity: 0.5;
-}
-/* ==================== Responsive Layout ==================== */
-@media (max-width: 768px) {
-  .terminal-container {
-    padding: 0;
-  }
-  .terminal-error-message,
-  .terminal-exit-message {
-    margin: 4px;
-    padding: 8px;
-    font-size: 12px;
-  }
-  .xterm-text-layer {
-    font-size: 12px;
-  }
 }
 /* ==================== Performance Optimizations ==================== */
 .xterm-rows {
@@ -1781,16 +2055,111 @@
   position: relative;
   z-index: 1;
   padding: 10px 12px;
-  font-family: var(--font-monospace);
-  font-size: 12px;
+  font-family: var(--terminal-preview-font-family, var(--font-monospace));
+  font-size: var(--terminal-preview-font-size, 12px);
   line-height: 1.4;
   color: var(--terminal-preview-fg, var(--text-normal));
   opacity: var(--terminal-preview-text-opacity, 1);
   white-space: pre-wrap;
 }
-.terminal-renderer-status-value {
-  font-size: 12px;
+.terminal-theme-preview-prompt-line {
+  display: flex;
+  align-items: center;
+}
+.terminal-theme-preview-cursor {
+  display: inline-block;
+  background-color: var(--terminal-preview-fg, var(--text-normal));
+  vertical-align: baseline;
+}
+.terminal-theme-preview-cursor.is-block {
+  width: 0.6em;
+  height: 1em;
+}
+.terminal-theme-preview-cursor.is-underline {
+  width: 0.6em;
+  height: 0.15em;
+  align-self: flex-end;
+  margin-bottom: 0.1em;
+}
+.terminal-theme-preview-cursor.is-bar {
+  width: 0.12em;
+  height: 1em;
+}
+.terminal-theme-preview-cursor.is-blinking {
+  animation: terminal-theme-preview-cursor-blink 1.2s steps(2, start) infinite;
+}
+@keyframes terminal-theme-preview-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.terminal-theme-preview-renderer-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--background-primary) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--interactive-accent) 50%, var(--background-modifier-border));
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+.terminal-theme-preview-renderer-badge.is-hidden {
+  display: none;
+}
+
+/* ==================== Display settings tabs ==================== */
+.terminal-display-tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin: 16px 0 12px;
+  padding: 3px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+}
+.terminal-display-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  min-width: 96px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.terminal-display-tab:hover {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--background-modifier-hover) 60%, transparent);
+}
+.terminal-display-tab.is-active {
+  color: var(--text-on-accent, var(--text-normal));
+  background: var(--interactive-accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.terminal-display-tab.is-active:hover {
+  background: var(--interactive-accent-hover, var(--interactive-accent));
+}
+.terminal-display-tab-content {
+  display: flex;
+  flex-direction: column;
 }
 
 /* ==================== Terminal Context Menu ==================== */
@@ -1878,4 +2247,395 @@
   height: 1px;
   background: var(--background-modifier-border);
   margin: 4px 8px;
+}
+
+
+/* AI launcher menu — section headers and readiness badges */
+.preset-scripts-menu-section-header {
+  padding: 8px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.preset-scripts-menu-section-header + .preset-scripts-menu-section-header {
+  margin-top: 4px;
+}
+
+.preset-scripts-menu-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.preset-scripts-menu-section-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-faint);
+}
+
+.preset-scripts-menu-launcher {
+  position: relative;
+}
+
+.preset-scripts-menu-launcher .preset-scripts-menu-label {
+  font-weight: 500;
+}
+
+.preset-scripts-menu-status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 8px;
+  margin-left: 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.preset-scripts-menu-status-badge.is-ready {
+  background: color-mix(in srgb, var(--color-green) 18%, transparent);
+  color: var(--color-green);
+}
+
+.preset-scripts-menu-status-badge.is-not-installed {
+  background: color-mix(in srgb, var(--color-orange) 18%, transparent);
+  color: var(--color-orange);
+}
+
+.preset-scripts-menu-status-badge.is-update-available {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+  color: var(--interactive-accent);
+}
+
+.preset-scripts-menu-status-badge.is-checking {
+  background: var(--background-modifier-border);
+  color: var(--text-faint);
+}
+
+/* Inline launcher version label rendered next to the readiness badge in
+   both the status bar menu and the settings page. Hidden until a probe
+   has resolved a local version. */
+.preset-scripts-menu-version {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.preset-scripts-menu-version.is-hidden {
+  display: none;
+}
+
+.preset-scripts-menu-version.is-update-available {
+  color: var(--interactive-accent);
+}
+
+.termy-launcher-installations-button {
+  margin-left: 8px;
+  height: auto;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.termy-launcher-installations-button.is-hidden {
+  display: none;
+}
+
+.termy-launcher-installations-button.is-installation-warning,
+.preset-scripts-menu-action-btn.is-installation-warning,
+.termy-launcher-installations-modal .termy-launcher-installation-warning {
+  color: var(--color-orange);
+}
+
+.termy-launcher-installations-modal .termy-launcher-installation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.termy-launcher-installations-modal .termy-launcher-installation-row {
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+
+.termy-launcher-installations-modal .termy-launcher-installation-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.termy-launcher-installations-modal .termy-launcher-installation-marker {
+  color: var(--text-muted);
+  font-size: var(--font-smallest);
+}
+
+.termy-launcher-installations-modal .termy-launcher-installation-path {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: var(--font-smallest);
+}
+
+/* Inline hint shown beneath the "Check for AI launcher updates" toggle
+   when offline mode is on. The toggle still works (so the user can
+   pre-arm it for when they go back online) but is dimmed to signal
+   that the update check itself is suppressed. */
+.setting-item.is-offline-suppressed .setting-item-control {
+  opacity: 0.55;
+}
+
+.setting-item.is-offline-suppressed .setting-item-name,
+.setting-item.is-offline-suppressed .setting-item-description {
+  color: var(--text-muted);
+}
+
+.ai-launcher-offline-hint {
+  margin: -4px 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--color-orange);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--color-orange) 10%, transparent);
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-launcher-offline-hint.is-hidden {
+  display: none;
+}
+
+/* Launcher install modal — content layout */
+.termy-launcher-install-modal .termy-launcher-install-desc {
+  margin: 0 0 12px;
+  line-height: 1.5;
+  color: var(--text-normal);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: var(--background-secondary);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-detail-command {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary-alt);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-label {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-normal);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-status.is-ready {
+  color: var(--text-success);
+}
+
+.termy-launcher-install-modal .termy-launcher-runtime-status.is-not-installed {
+  color: var(--text-warning);
+}
+
+/* Install command card — copy-paste friendly install one-liner. */
+.termy-launcher-install-modal .termy-launcher-install-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-card-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.termy-launcher-install-modal .termy-launcher-install-command-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.termy-launcher-install-modal .termy-launcher-install-command {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-normal);
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.termy-launcher-install-modal .termy-launcher-install-command-copy {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.termy-launcher-install-modal .termy-launcher-install-command-copy:hover {
+  background: var(--background-modifier-hover);
+}
+
+
+/* AI launcher settings — section headers and preview row */
+.preset-scripts-list-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 4px 4px;
+  user-select: none;
+}
+
+.preset-scripts-list-section-header:first-child {
+  padding-top: 4px;
+}
+
+.preset-scripts-list-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.preset-scripts-list-section-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.preset-script-row.preset-script-row-preview {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.preset-script-row.preset-script-row-preview .preset-script-drag-handle.is-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.preset-script-row .preset-scripts-menu-status-badge {
+  margin-left: 8px;
+}
+
+
+/* ==================== Editor selection persistence ==================== */
+/*
+ * Keep the visible text-selection rectangle in Obsidian's CodeMirror 6
+ * editors when focus moves to a Termy terminal. Without this, clicking
+ * a Termy pane shifts focus to xterm.js's hidden helper textarea, which
+ * makes Chromium collapse `window.getSelection()`. Obsidian's CM6
+ * editors render their selection via the browser's native `::selection`
+ * pseudo-class, so the highlight disappears even though
+ * `EditorState.selection` is unchanged.
+ *
+ * To restore the visual cue we register a CM6 view plugin that paints
+ * `<span class="termy-persisted-selection">` over each non-empty
+ * selection range. This rule colours that span only while the editor
+ * is unfocused, so the native rendering wins for the focused editor.
+ *
+ * Scoped behind `body.termy-preserve-editor-selection`, which the
+ * plugin adds only while at least one terminal leaf is open. This
+ * keeps the rule from leaking into vaults / sessions that have no
+ * terminal, and avoids touching non-Termy DOM on plugin unload.
+ */
+body.termy-preserve-editor-selection .cm-editor:not(.cm-focused) .termy-persisted-selection {
+  background-color: var(--text-selection);
 }

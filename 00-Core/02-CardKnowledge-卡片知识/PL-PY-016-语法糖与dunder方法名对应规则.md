@@ -1,11 +1,13 @@
 ---
 type: card
-status: 待办
+status: 已完成
 aliases: [dunder方法, 特殊方法, 运算符重载, 语法糖映射, special methods, magic methods]
 tags: [编程语言, Python]
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-19
 ---
+
+![[dunder-coverImage-v2.png|banner]]
 
 ## 💡 核心概念
 
@@ -86,7 +88,7 @@ Python 执行 `a + b` 时，找 `__add__` 是从 `type(a)`（类）上找，**�
 - `__sub__` → `__rsub__`
 - `__mul__` → `__rmul__`
 
-比较运算符**没有** `r` 前缀版本——`a < b` 失败时，会反过来试 `b > a`（用 `__gt__`），这是富比较的对称性。
+比较运算符**没有** `r` 前缀版本—— `a < b` 失败时，会反过来试 `b > a`（用 `__gt__`），这是富比较的对称性。完整翻转表、就地运算符（`__iadd__` / `__isub__` 系列）的协商流程，以及可变/不可变对象的 `+=` 差异，见 [[PL-PY-015-运算符双分派协商机制#六、富比较的反射：没有 __rlt__|015 第六~八节]]。
 
 ---
 
@@ -116,15 +118,6 @@ dir(5)
 ```
 
 看到 `__add__` 就知道支持 `+`，看到 `__lt__` 就知道支持 `<`。
-
-### 用 `operator` 模块验证
-
-```python
-import operator
-operator.add(3, 5)    # 8，等价于 3 + 5
-operator.eq(3, 5)      # False
-operator.lt(3, 5)      # True
-```
 
 ---
 
@@ -159,6 +152,4 @@ SORT file.name ASC
 
 ## 📝 待补充内容
 
-- [ ] 富比较（`__lt__`/`__gt__`/`__le__`/`__ge__`）的对称性反射规则——为什么没有 `__rlt__`
-- [ ] 就地运算符（`+=`、`-=`）的 `__iadd__` 系列
-- [ ] 上下文管理器 `__enter__` / `__exit__` 的完整协议
+（上下文管理器完整协议已迁出，未来独立成卡时见 96-Draft 暂存区）

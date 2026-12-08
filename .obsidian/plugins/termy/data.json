@@ -55,6 +55,7 @@
       ],
       "terminalTitle": "Claude Code",
       "showInStatusBar": true,
+      "showInCommandPalette": true,
       "autoOpenTerminal": true,
       "runInNewTerminal": false
     },
@@ -80,6 +81,7 @@
       ],
       "terminalTitle": "Codex",
       "showInStatusBar": false,
+      "showInCommandPalette": true,
       "autoOpenTerminal": true,
       "runInNewTerminal": false
     },
@@ -98,6 +100,7 @@
       ],
       "terminalTitle": "OpenCode",
       "showInStatusBar": false,
+      "showInCommandPalette": true,
       "autoOpenTerminal": true,
       "runInNewTerminal": false
     },
@@ -116,10 +119,71 @@
       ],
       "terminalTitle": "Gemini CLI",
       "showInStatusBar": false,
+      "showInCommandPalette": true,
+      "autoOpenTerminal": true,
+      "runInNewTerminal": false
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "icon": "hermes",
+      "actions": [
+        {
+          "id": "action-hermes",
+          "type": "terminal-command",
+          "value": "hermes",
+          "enabled": true,
+          "note": "Launch Hermes Agent in the current vault"
+        }
+      ],
+      "terminalTitle": "Hermes",
+      "showInStatusBar": true,
+      "showInCommandPalette": true,
+      "autoOpenTerminal": true,
+      "runInNewTerminal": false
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "icon": "pi",
+      "actions": [
+        {
+          "id": "action-pi",
+          "type": "terminal-command",
+          "value": "pi",
+          "enabled": true,
+          "note": "Launch Pi in the current vault"
+        }
+      ],
+      "terminalTitle": "Pi",
+      "showInStatusBar": true,
+      "showInCommandPalette": true,
+      "autoOpenTerminal": true,
+      "runInNewTerminal": false
+    },
+    {
+      "id": "dsh-tui",
+      "name": "dsh-TUI",
+      "icon": "dsh-tui",
+      "actions": [
+        {
+          "id": "action-dsh-tui",
+          "type": "terminal-command",
+          "value": "dsh-tui",
+          "enabled": true,
+          "note": "Launch dsh-TUI in the current vault"
+        }
+      ],
+      "terminalTitle": "dsh-TUI",
+      "showInStatusBar": true,
+      "showInCommandPalette": true,
       "autoOpenTerminal": true,
       "runInNewTerminal": false
     }
   ],
-  "lastSeenChangelogVersion": "1.4.1",
+  "hideUnavailableAiLaunchers": false,
+  "checkAiLauncherUpdates": false,
+  "customNodePath": "",
+  "lastSeenChangelogVersion": "1.5.1",
   "enableDebugLog": false
 }
